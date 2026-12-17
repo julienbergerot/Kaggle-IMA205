@@ -1,15 +1,24 @@
-# Kaggle IMA205 2022
+# Skin lesion classification — Kaggle IMA205 (2022)
 
-This project is a kaggle challenge taken from [here](https://www.kaggle.com/competitions/ima205-challenge-2022/leaderboard). The purpose of this challenge is to classify skin lesion images into 8 differents categories.
+> Classifying dermoscopic images of skin lesions into 8 diagnostic categories. Course challenge at Télécom Paris (IMA205), run on [Kaggle](https://www.kaggle.com/competitions/ima205-challenge-2022/leaderboard).
 
-### Files
+## Approach
 
-*Analyse de donnees.ipynb* contains a quick analysis of the data and shed light on class imbalance. It also create weights to deal with that and a correspondance between the class and an id.
+1. **Data analysis**: the classes are strongly imbalanced, so per-class weights are computed and reused both in the loss and in the metric.
+2. **Dataset pipeline**: a PyTorch `Dataset` that loads the challenge images with data augmentation.
+3. **Model**: transfer learning by fine-tuning ImageNet-pretrained CNNs (ResNet-101, EfficientNet).
 
-*dataset.py* contains class to create a dataset from the database of the challenge.
+## Result
 
-*Kaggle IMA205.ipynb* is a script for training a model (fine tunning resnet101) on said data.
+**Weighted accuracy of 0.80** on the challenge leaderboard (accuracy weighted by class to compensate for the imbalance).
 
-### Results
+## Files
 
-After some iterations, I managed to obtain a score of ***0.8***, where the score is computed as a weighted accuracy based on the weights.
+| File | Content |
+|---|---|
+| `Analyse de donnees.ipynb` | Data exploration, class imbalance, class weights and class ↔ id mapping |
+| `dataset.py` | Dataset class for the challenge data |
+| `Kaggle IMA205.ipynb` | Training and evaluation |
+| `classes_weights.json`, `id_to_class.json` | Weights and mapping produced by the analysis |
+
+**Stack**: Python · PyTorch · torchvision · Jupyter
